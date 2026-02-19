@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GROUNDTRUTH — Raw Impact. Zero Filter.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CSS VARIABLES — NEO-BRUTALISM PALETTE
+    ============================================================ */
+    :root {
+      --yellow:   #FFE500;
+      --cyan:     #00F0FF;
+      --magenta:  #FF1FBB;
+      --purple:   #7B2FFF;
+      --lime:     #A8FF00;
+      --orange:   #FF6B00;
+      --black:    #0A0A0A;
+      --white:    #F5F5F0;
+      --border:   3px solid #0A0A0A;
+      --border-t: 4px solid #0A0A0A;
+      --shadow:   6px 6px 0px #0A0A0A;
+      --shadow-lg:8px 8px 0px #0A0A0A;
+      --shadow-sm:4px 4px 0px #0A0A0A;
+      --font-head:'Space Grotesk', sans-serif;
+      --font-mono:'Space Mono', monospace;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--white);
+      font-family: var(--font-head);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ============================================================
+       GLOBAL NAV BAR
+    ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--yellow);
+      border-bottom: var(--border-t);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 32px;
+    }
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      border: var(--border);
+      padding: 4px 12px;
+      background: var(--black);
+      color: var(--yellow);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      list-style: none;
+    }
+    .nav-links li a {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: var(--border);
+      padding: 6px 16px;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.1s, transform 0.1s;
+      display: block;
+    }
+    .nav-links li a:hover {
+      box-shadow: none;
+      transform: translate(4px, 4px);
+      background: var(--cyan);
+    }
+    .nav-badge {
+      background: var(--magenta);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: var(--border);
+      padding: 4px 10px;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================================
+       SECTION LABEL TAGS
+    ============================================================ */
+    .view-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: var(--black);
+      color: var(--yellow);
+      padding: 4px 12px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    /* ============================================================
+       BRUTALIST DIVIDER
+    ============================================================ */
+    .brut-divider {
+      width: 100%;
+      overflow: hidden;
+      border-top: var(--border-t);
+      border-bottom: var(--border-t);
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 10px 0;
+    }
+    .brut-divider-inner {
+      display: flex;
+      gap: 0;
+      animation: none;
+      white-space: nowrap;
+    }
+    .brut-divider span {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      padding: 0 24px;
+    }
+    .brut-divider span.accent { color: var(--cyan); }
+    .brut-divider span.accent2 { color: var(--magenta); }
+    .brut-divider-star {
+      color: var(--lime);
+      font-size: 18px;
+      padding: 0 8px;
+    }
+
+    /* Jagged zigzag divider */
+    .zigzag-divider {
+      width: 100%;
+      height: 32px;
+      background: var(--black);
+      clip-path: polygon(
+        0% 0%, 2% 100%, 4% 0%, 6% 100%, 8% 0%, 10% 100%, 12% 0%,
+        14% 100%, 16% 0%, 18% 100%, 20% 0%, 22% 100%, 24% 0%,
+        26% 100%, 28% 0%, 30% 100%, 32% 0%, 34% 100%, 36% 0%,
+        38% 100%, 40% 0%, 42% 100%, 44% 0%, 46% 100%, 48% 0%,
+        50% 100%, 52% 0%, 54% 100%, 56% 0%, 58% 100%, 60% 0%,
+        62% 100%, 64% 0%, 66% 100%, 68% 0%, 70% 100%, 72% 0%,
+        74% 100%, 76% 0%, 78% 100%, 80% 0%, 82% 100%, 84% 0%,
+        86% 100%, 88% 0%, 90% 100%, 92% 0%, 94% 100%, 96% 0%,
+        98% 100%, 100% 0%
+      );
+      margin: 0;
+    }
+
+    /* ============================================================
+       VIEW 1 — LANDING / DASHBOARD
+    ============================================================ */
+    #view1 {
+      position: relative;
+      background: var(--white);
+      padding: 48px 32px 64px;
+      border-bottom: var(--border-t);
+      overflow: hidden;
+    }
+
+    /* Hero grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 28px;
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Big headline */
+    .hero-headline {
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.92;
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+    }
+    .hero-headline .hl-accent {
+      background: var(--yellow);
+      border: var(--border);
+      padding: 2px 8px;
+      display: inline-block;
+      box-shadow: var(--shadow);
+      transform: rotate(-1deg);
+      display: inline-block;
+    }
+    .hero-headline .hl-cyan {
+      color: var(--cyan);
+      -webkit-text-stroke: 2px var(--black);
+    }
+    .hero-subtext {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 520px;
+      border-left: 4px solid var(--black);
+      padding-left: 16px;
+      margin-bottom: 32px;
+    }
+
+    /* Stat counter block */
+    .stat-block {
+      background: var(--black);
+      border: var(--border-t);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-block::before {
+      content: "★";
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      font-size: 80px;
+      color: var(--yellow);
+      opacity: 0.12;
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .stat-number {
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 700;
+      color: var(--yellow);
+      letter-spacing: -4px;
+      line-height: 1;
+    }
+    .stat-number sup {
+      font-size: 28px;
+      color: var(--magenta);
+      letter-spacing: 0;
+    }
+    .stat-sublabel {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 6px;
+    }
+    .stat-meta {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+      border-top: 2px solid rgba(255,255,255,0.1);
+      padding-top: 16px;
+    }
+    .stat-meta-item {
+      flex: 1;
+    }
+    .stat-meta-item .val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .stat-meta-item .lbl {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+    .live-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--lime);
+      border: 2px solid var(--black);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Category cards */
+    .category-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .cat-card {
+      border: var(--border-t);
+      padding: 20px 18px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: box-shadow 0.1s, transform 0.1s;
+      position: relative;
+    }
+    .cat-card:hover {
+      box-shadow: none;
+      transform: translate(6px, 6px);
+    }
+    .cat-card.yellow { background: var(--yellow); }
+    .cat-card.cyan   { background: var(--cyan); }
+    .cat-card.magenta{ background: var(--magenta); color: var(--white); }
+
+    .cat-icon {
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .cat-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .cat-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.7;
+    }
+    .cat-arrow {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* Right sidebar stat panel */
+    .sidebar-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .mini-stat-card {
+      border: var(--border);
+      padding: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    .mini-stat-card.accent-yellow { background: var(--yellow); }
+    .mini-stat-card.accent-purple {
+      background: var(--purple);
+      color: var(--white);
+    }
+    .mini-stat-card.accent-lime { background: var(--lime); }
+    .mini-val {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    .mini-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+      opacity: 0.7;
+    }
+
+    /* Recent activity ticker (static) */
+    .ticker-bar {
+      border: var(--border);
+      background: var(--black);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .ticker-tag {
+      background: var(--magenta);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255,255,255,0.75);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+    .ticker-text b { color: var(--cyan); }
+
+    /* ============================================================
+       VIEW 2 — ACTIVE CAUSE CARD
+    ============================================================ */
+    #view2 {
+      position: relative;
+      background: #EAE9E4;
+      padding: 64px 32px 80px;
+      border-bottom: var(--border-t);
+      overflow: hidden;
+    }
+    .view2-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cause-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Cause card */
+    .cause-card {
+      border: var(--border-t);
+      background: var(--white);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .cause-card-header {
+      background: var(--orange);
+      border-bottom: var(--border-t);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cause-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: var(--black);
+      color: var(--yellow);
+      padding: 3px 10px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .cause-title {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+    .cause-location {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      margin-top: 6px;
+      opacity: 0.8;
+    }
+    .cause-id-badge {
+      background: var(--black);
+      color: var(--white);
+      border: 2px solid var(--black);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      white-space: nowrap;
+      letter-spacing: 1px;
+    }
+
+    .cause-card-body {
+      padding: 24px;
+    }
+
+    /* Progress bar */
+    .progress-section {
+      margin-bottom: 24px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .progress-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .progress-fraction {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .progress-fraction span { color: var(--orange); }
+
+    .progress-track {
+      width: 100%;
+      height: 28px;
+      border: var(--border);
+      background: var(--white);
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--orange) 0px,
+        var(--orange) 12px,
+        var(--yellow) 12px,
+        var(--yellow) 24px
+      );
+      width: 70%;
+      border-right: 3px solid var(--black);
+      position: relative;
+    }
+    .progress-pct {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .cause-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .cause-stat {
+      border: var(--border);
+      padding: 12px;
+      text-align: center;
+      background: #F5F3ED;
+    }
+    .cause-stat .v {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .cause-stat .l {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+      opacity: 0.6;
+    }
+
+    /* Action buttons */
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .btn-fund {
+      background: var(--yellow);
+      border: var(--border-t);
+      padding: 16px 12px;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.1s, transform 0.1s;
+      text-align: center;
+      position: relative;
+    }
+    .btn-fund::before {
+      content: "💰";
+      margin-right: 8px;
+    }
+    .btn-fund:hover {
+      box-shadow: none;
+      transform: translate(6px, 6px);
+    }
+    .btn-volunteer {
+      background: var(--cyan);
+      border: var(--border-t);
+      padding: 16px 12px;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.1s, transform 0.1s;
+      text-align: center;
+    }
+    .btn-volunteer::before {
+      content: "✊ ";
+    }
+    .btn-volunteer:hover {
+      box-shadow: none;
+      transform: translate(6px, 6px);
+    }
+
+    /* Field updates log */
+    .field-updates {
+      border: var(--border-t);
+      background: #1A1A1A;
+      overflow: hidden;
+      position: relative;
+    }
+    .field-updates-header {
+      background: var(--black);
+      padding: 10px 16px;
+      border-bottom: 3px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .field-updates-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--lime);
+    }
+    .blink-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      border: 2px solid var(--black);
+    }
+
+    .field-log {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .log-entry {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+    }
+    .log-time {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--cyan);
+      white-space: nowrap;
+      padding-top: 2px;
+      letter-spacing: 0.5px;
+    }
+    .log-msg {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+      border-left: 2px solid rgba(255,255,255,0.1);
+      padding-left: 10px;
+    }
+    .log-msg b { color: var(--yellow); }
+    .log-msg .tag-ok {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--black);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border: 1px solid var(--black);
+      margin-left: 6px;
+      vertical-align: middle;
+      text-transform: uppercase;
+    }
+    .log-msg .tag-warn {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--black);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border: 1px solid var(--black);
+      margin-left: 6px;
+      vertical-align: middle;
+      text-transform: uppercase;
+    }
+    .log-msg .tag-sync {
+      display: inline-block;
+      background: var(--cyan);
+      color: var(--black);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border: 1px solid var(--black);
+      margin-left: 6px;
+      vertical-align: middle;
+      text-transform: uppercase;
+    }
+
+    /* Cause sidebar panels */
+    .cause-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .proof-panel {
+      border: var(--border-t);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .proof-panel-head {
+      background: var(--purple);
+      color: var(--white);
+      padding: 10px 16px;
+      border-bottom: var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .proof-panel-body {
+      padding: 16px;
+    }
+    .proof-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--black);
+      font-size: 13px;
+    }
+    .proof-row:last-child { border-bottom: none; }
+    .proof-row .key {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.6;
+    }
+    .proof-row .val {
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .proof-row .val.ok { color: #14A800; }
+    .proof-row .val.warn { color: var(--orange); }
+
+    .volunteer-panel {
+      border: var(--border-t);
+      background: var(--cyan);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .volunteer-panel h3 {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      border-bottom: var(--border);
+      padding-bottom: 10px;
+    }
+    .vol-slot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .vol-avatar {
+      width: 32px;
+      height: 32px;
+      border: var(--border);
+      background: var(--black);
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .vol-info .name {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .vol-info .role {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .vol-status {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: var(--border);
+      background: var(--lime);
+      white-space: nowrap;
+    }
+    .vol-count {
+      border: var(--border);
+      background: var(--white);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .vol-count .num {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .vol-count .txt {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+
+    /* ============================================================
+       VIEW 3 / OVERLAY — HACKATHON SCOPE BUBBLES
+       Uses CSS :target and static positions — pure CSS
+    ============================================================ */
+    /* Overlay container over view1 */
+    #view1 .overlay-bubble {
+      position: absolute;
+      z-index: 50;
+    }
+    #view2 .overlay-bubble {
+      position: absolute;
+      z-index: 50;
+    }
+
+    /* Bubble base style */
+    .hk-bubble {
+      background: var(--purple);
+      color: var(--white);
+      border: 4px solid var(--black);
+      box-shadow: 8px 8px 0px var(--black);
+      padding: 18px 20px;
+      max-width: 320px;
+      position: relative;
+    }
+    .hk-bubble-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--magenta);
+      margin-bottom: 8px;
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+      padding-bottom: 6px;
+    }
+    .hk-bubble-title::before {
+      content: "⚑ ";
+      color: var(--yellow);
+    }
+    .hk-bubble-text {
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .hk-bubble-text b { color: var(--yellow); font-weight: 700; }
+
+    /* Arrow/pin pointing down-left */
+    .arrow-bl::after {
+      content: "";
+      position: absolute;
+      bottom: -22px;
+      left: 28px;
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid var(--black);
+    }
+    .arrow-bl::before {
+      content: "";
+      position: absolute;
+      bottom: -17px;
+      left: 30px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 18px solid var(--purple);
+      z-index: 1;
+    }
+
+    /* Arrow pointing left-up */
+    .arrow-br::after {
+      content: "";
+      position: absolute;
+      bottom: -22px;
+      right: 28px;
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid var(--black);
+    }
+    .arrow-br::before {
+      content: "";
+      position: absolute;
+      bottom: -17px;
+      right: 30px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 18px solid var(--purple);
+      z-index: 1;
+    }
+
+    /* OVERLAY bubble 1 — over field updates in view2 */
+    .overlay-bubble-1 {
+      bottom: 190px;
+      right: 24px;
+    }
+
+    /* OVERLAY bubble 2 — over FUND THIS in view2 */
+    .overlay-bubble-2 {
+      bottom: 385px;
+      left: 32px;
+    }
+
+    /* Bubble in view1 */
+    .overlay-bubble-v1 {
+      top: 72px;
+      right: 32px;
+    }
+
+    /* Hackathon stamp */
+    .hk-stamp {
+      position: absolute;
+      top: 56px;
+      right: 48px;
+      width: 110px;
+      height: 110px;
+      border: 4px solid var(--magenta);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--white);
+      box-shadow: 0 0 0 3px var(--black), 6px 6px 0px var(--black);
+      transform: rotate(12deg);
+      z-index: 10;
+    }
+    .hk-stamp-text {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.3;
+      color: var(--magenta);
+    }
+    .hk-stamp-main {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: var(--black);
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       SCOPE SECTION (VIEW 3 header strip)
+    ============================================================ */
+    #view3 {
+      background: var(--magenta);
+      border-bottom: var(--border-t);
+      padding: 48px 32px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .view3-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .scope-title {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      color: var(--white);
+      line-height: 0.95;
+      margin-bottom: 8px;
+    }
+    .scope-title span {
+      color: var(--yellow);
+      -webkit-text-stroke: 2px var(--black);
+    }
+    .scope-subtitle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 36px;
+    }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .scope-card {
+      background: var(--white);
+      border: var(--border-t);
+      box-shadow: 8px 8px 0px var(--black);
+      padding: 24px;
+      position: relative;
+    }
+    .scope-card-num {
+      position: absolute;
+      top: -16px;
+      left: 20px;
+      background: var(--yellow);
+      border: var(--border);
+      font-size: 20px;
+      font-weight: 700;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scope-card-head {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      margin-top: 8px;
+      border-bottom: var(--border);
+      padding-bottom: 8px;
+    }
+    .scope-card-body {
+      font-size: 13px;
+      line-height: 1.6;
+      font-family: var(--font-mono);
+    }
+    .scope-tag {
+      display: inline-block;
+      background: var(--black);
+      color: var(--yellow);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      letter-spacing: 1px;
+      margin-top: 12px;
+      margin-right: 6px;
+    }
+    .scope-tag.cyan  { background: var(--cyan); color: var(--black); }
+    .scope-tag.purple{ background: var(--purple); color: var(--white); }
+    .scope-tag.orange{ background: var(--orange); color: var(--white); }
+
+    /* 24h clock widget */
+    .scope-clock {
+      position: absolute;
+      top: -20px;
+      right: 32px;
+      background: var(--black);
+      color: var(--yellow);
+      border: var(--border-t);
+      padding: 10px 20px;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      box-shadow: var(--shadow-lg);
+    }
+    .scope-clock-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--cyan);
+      display: block;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    /* Tech stack badges */
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .tech-badge {
+      border: var(--border);
+      background: var(--white);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 3px 3px 0 var(--black);
+    }
+    .tech-badge.b { background: var(--black); color: var(--white); }
+    .tech-badge.y { background: var(--yellow); }
+    .tech-badge.c { background: var(--cyan); }
+    .tech-badge.m { background: var(--magenta); color: var(--white); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 36px 32px;
+      border-top: var(--border-t);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer .f-logo {
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+    }
+    footer .f-logo span { color: var(--yellow); }
+    footer .f-copy {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    footer .f-links {
+      display: flex;
+      gap: 16px;
+    }
+    footer .f-links a {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--cyan);
+    }
+
+    /* ============================================================
+       DECORATIVE ELEMENTS
+    ============================================================ */
+    .star-deco {
+      display: inline-block;
+      font-style: normal;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .checkered {
+      background-image:
+        repeating-conic-gradient(var(--black) 0% 25%, transparent 0% 50%);
+      background-size: 12px 12px;
+      height: 12px;
+      width: 100%;
+      border-top: var(--border);
+      border-bottom: var(--border);
+      opacity: 0.12;
+    }
+
+    /* ============================================================
+       RESPONSIVE (basic)
+    ============================================================ */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .cause-grid { grid-template-columns: minmax(0, 1fr); }
+      .scope-grid { grid-template-columns: minmax(0, 1fr); }
+      .overlay-bubble-1,
+      .overlay-bubble-2,
+      .overlay-bubble-v1 { display: none; }
+      .hk-stamp { display: none; }
+      .sidebar-panel { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 560px) {
+      .category-row { grid-template-columns: minmax(0, 1fr); }
+      .cause-stats-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .action-buttons { grid-template-columns: minmax(0,1fr); }
+      .sidebar-panel { grid-template-columns: minmax(0,1fr); }
+      .navbar { gap: 8px; padding: 10px 16px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       NAVBAR
+  ================================================ -->
+  <nav class="navbar">
+    <div class="nav-logo">GroundTruth</div>
+    <ul class="nav-links">
+      <li><a href="#view1">Dashboard</a></li>
+      <li><a href="#view2">Active Cause</a></li>
+      <li><a href="#view3">Hackathon Scope</a></li>
+    </ul>
+    <div class="nav-badge">★ Prototype — Static Only</div>
+  </nav>
+
+
+  <!-- ================================================
+       VIEW 1 — LANDING / DASHBOARD
+  ================================================ -->
+  <section id="view1" class="grid-bg">
+
+    <!-- Hackathon "SCOPE" floating label in view1 -->
+    <div class="overlay-bubble overlay-bubble-v1">
+      <div class="hk-bubble arrow-br" style="background:var(--cyan);color:var(--black);">
+        <div class="hk-bubble-title" style="color:var(--purple);">Design Context</div>
+        <div class="hk-bubble-text">
+          This number is <b>static in the prototype</b>.
+          Live, it aggregates verified impact reports from field sync events.
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:1100px;margin:0 auto;">
+      <div class="view-label">View 01 — Landing / Dashboard</div>
+
+      <div class="hero-grid">
+
+        <!-- LEFT: Headline + stats + categories -->
+        <div>
+          <h1 class="hero-headline">
+            GROUND<span class="hl-accent">TRUTH</span><br/>
+            <span class="hl-cyan">RAW</span> IMPACT.<br/>
+            ZERO FILTER.
+          </h1>
+          <p class="hero-subtext">
+            A radical transparency platform for grassroots action.<br/>
+            Fund hyper-local causes. Track <b>every single rupee</b>.<br/>
+            Verified impact — not a white-paper promise.
+          </p>
+
+          <!-- Primary stat counter -->
+          <div class="stat-block">
+            <div class="stat-label">
+              <span class="live-dot"></span>
+              Total Lives Impacted — Verified On-Chain
+            </div>
+            <div class="stat-number">
+              1,24,837<sup>+</sup>
+            </div>
+            <div class="stat-sublabel">people • across 312 verified projects • 19 states</div>
+            <div class="stat-meta">
+              <div class="stat-meta-item">
+                <div class="val">₹ 2.4 Cr</div>
+                <div class="lbl">Total Deployed</div>
+              </div>
+              <div class="stat-meta-item">
+                <div class="val">98.2%</div>
+                <div class="lbl">Ledger Verified</div>
+              </div>
+              <div class="stat-meta-item">
+                <div class="val">7,841</div>
+                <div class="lbl">Active Volunteers</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category cards -->
+          <div class="category-row">
+            <div class="cat-card yellow">
+              <span class="cat-icon">🏥</span>
+              <div class="cat-title">Rural Health</div>
+              <div class="cat-count">84 Active Projects</div>
+              <span class="cat-arrow">＋</span>
+            </div>
+            <div class="cat-card cyan">
+              <span class="cat-icon">☀️</span>
+              <div class="cat-title">Off-Grid Tech</div>
+              <div class="cat-count">47 Active Projects</div>
+              <span class="cat-arrow">＋</span>
+            </div>
+            <div class="cat-card magenta">
+              <span class="cat-icon">📚</span>
+              <div class="cat-title">Education</div>
+              <div class="cat-count">121 Active Projects</div>
+              <span class="cat-arrow">＋</span>
+            </div>
+          </div>
+
+          <!-- Activity ticker -->
+          <div class="ticker-bar" style="margin-top:20px;">
+            <div class="ticker-tag">● Live</div>
+            <div class="ticker-text">
+              <b>Rajveer S.</b> funded ₹2500 → Solar Cooker Project #GT-0471 · 
+              <b>Ananya M.</b> volunteered → Offline App Phase 2 · 
+              <b>Field update</b> received → Village Kacharwati: 5 units deployed ✓ ·
+              <b>Arjun K.</b> verified ledger entry #00894
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Mini stat panels -->
+        <div class="sidebar-panel">
+          <div class="mini-stat-card accent-yellow">
+            <div class="mini-val">312</div>
+            <div class="mini-lbl">Active Projects This Month</div>
+          </div>
+          <div class="mini-stat-card accent-purple">
+            <div class="mini-val" style="color:var(--cyan);">₹ 81L</div>
+            <div class="mini-lbl">Verified Fund Flow — Last 30 Days</div>
+          </div>
+          <div class="mini-stat-card accent-lime">
+            <div class="mini-val">7,841</div>
+            <div class="mini-lbl">Verified Field Volunteers</div>
+          </div>
+
+          <!-- Leaderboard mini-panel -->
+          <div style="border:var(--border-t);background:var(--white);box-shadow:var(--shadow);">
+            <div style="background:var(--black);padding:10px 14px;font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--yellow);">
+              Top Regions — This Week
+            </div>
+            <div style="padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed var(--black);font-size:13px;font-weight:700;">
+                <span>01. Rajasthan</span><span style="background:var(--yellow);border:var(--border);padding:2px 8px;font-family:var(--font-mono);font-size:10px;">38 Projects</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed var(--black);font-size:13px;font-weight:700;">
+                <span>02. Jharkhand</span><span style="background:var(--cyan);border:var(--border);padding:2px 8px;font-family:var(--font-mono);font-size:10px;">29 Projects</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed var(--black);font-size:13px;font-weight:700;">
+                <span>03. Odisha</span><span style="background:var(--lime);border:var(--border);padding:2px 8px;font-family:var(--font-mono);font-size:10px;">21 Projects</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13px;font-weight:700;">
+                <span>04. Chhattisgarh</span><span style="border:var(--border);padding:2px 8px;font-family:var(--font-mono);font-size:10px;">17 Projects</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /hero-grid -->
+    </div>
+  </section>
+
+
+  <!-- BRUTALIST DIVIDER -->
+  <div class="zigzag-divider"></div>
+  <div class="brut-divider">
+    <div class="brut-divider-inner">
+      <span>GroundTruth</span><span class="brut-divider-star">★</span>
+      <span class="accent">Verified Impact</span><span class="brut-divider-star">★</span>
+      <span class="accent2">Zero Filter</span><span class="brut-divider-star">★</span>
+      <span>Radical Transparency</span><span class="brut-divider-star">★</span>
+      <span>Field Verified</span><span class="brut-divider-star">★</span>
+      <span class="accent">Offline First</span><span class="brut-divider-star">★</span>
+      <span class="accent2">Ledger Backed</span><span class="brut-divider-star">★</span>
+      <span>GroundTruth</span><span class="brut-divider-star">★</span>
+      <span class="accent">No Middleman</span><span class="brut-divider-star">★</span>
+    </div>
+  </div>
+  <div class="zigzag-divider" style="transform:rotate(180deg);margin-top:-1px;"></div>
+
+
+  <!-- ================================================
+       VIEW 2 — ACTIVE CAUSE CARD
+  ================================================ -->
+  <section id="view2">
+
+    <!-- HACKATHON SCOPE OVERLAY 1 — Field Updates -->
+    <div class="overlay-bubble overlay-bubble-1">
+      <div class="hk-bubble arrow-br" id="hk-overlay-1">
+        <div class="hk-bubble-title">Hackathon Scope — 1 of 2</div>
+        <div class="hk-bubble-text">
+          We will build an <b>offline-first synchronization engine</b> so rural
+          workers can log these updates without active internet, syncing to our
+          database when connectivity is restored.
+        </div>
+      </div>
+    </div>
+
+    <!-- HACKATHON SCOPE OVERLAY 2 — Fund This button -->
+    <div class="overlay-bubble overlay-bubble-2">
+      <div class="hk-bubble arrow-bl" id="hk-overlay-2">
+        <div class="hk-bubble-title">Hackathon Scope — 2 of 2</div>
+        <div class="hk-bubble-text">
+          In the prototype, this is <b>static</b>. During the 24 hours, we will
+          implement a <b>transparent ledger system</b> to track resource
+          allocation from donor to final deployment.
+        </div>
+      </div>
+    </div>
+
+    <div class="view2-inner">
+      <div class="view-label">View 02 — Active Cause Card</div>
+
+      <div class="cause-grid">
+
+        <!-- Main cause card -->
+        <div class="cause-card">
+          <div class="cause-card-header">
+            <div>
+              <div class="cause-tag">☀️ Off-Grid Tech · Project GT-0471</div>
+              <div class="cause-title">Deploying 50 Solar<br/>Cookers to Village X</div>
+              <div class="cause-location">📍 Kacharwati Village, Barmer District, Rajasthan</div>
+            </div>
+            <div class="cause-id-badge">GT<br/>0471</div>
+          </div>
+
+          <div class="cause-card-body">
+
+            <!-- Progress -->
+            <div class="progress-section">
+              <div class="progress-header">
+                <div class="progress-label">Units Deployed</div>
+                <div class="progress-fraction">
+                  <span>35</span> / 50
+                </div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill">
+                  <span class="progress-pct">70%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats row -->
+            <div class="cause-stats-row">
+              <div class="cause-stat">
+                <div class="v">₹ 1.2L</div>
+                <div class="l">Funded</div>
+              </div>
+              <div class="cause-stat">
+                <div class="v" style="color:var(--orange);">₹ 51K</div>
+                <div class="l">Remaining</div>
+              </div>
+              <div class="cause-stat">
+                <div class="v">214</div>
+                <div class="l">Families Impacted</div>
+              </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="action-buttons" id="fund-btn-zone">
+              <div class="btn-fund">Fund This</div>
+              <div class="btn-volunteer">Volunteer</div>
+            </div>
+
+            <!-- Field Updates -->
+            <div class="field-updates" id="field-updates-zone">
+              <div class="field-updates-header">
+                <div class="blink-dot"></div>
+                <div class="field-updates-title">Field Updates — Raw Log</div>
+                <div style="margin-left:auto;font-family:var(--font-mono);font-size:9px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">
+                  offline-sync enabled
+                </div>
+              </div>
+              <div class="field-log">
+
+                <div class="log-entry">
+                  <div class="log-time">2026-02-19<br/>08:41 IST</div>
+                  <div class="log-msg">
+                    Unit #GT-0471-35 installed at <b>household of Ramkali Devi</b>.
+                    Verified by photo + GPS coordinates logged.
+                    <span class="tag-ok">Verified</span>
+                  </div>
+                </div>
+
+                <div class="log-entry">
+                  <div class="log-time">2026-02-18<br/>17:12 IST</div>
+                  <div class="log-msg">
+                    <b>Batch shipment of 5 units</b> received at block HQ.
+                    Condition: Good. Signed off by field coordinator Mohan Lal.
+                    <span class="tag-ok">Confirmed</span>
+                  </div>
+                </div>
+
+                <div class="log-entry">
+                  <div class="log-time">2026-02-18<br/>11:05 IST</div>
+                  <div class="log-msg">
+                    <b>⚠ Sync queued</b> — 3 updates logged offline by Sunita Meena.
+                    Auto-synced when connectivity restored at Barmer tower.
+                    <span class="tag-sync">Auto-Synced</span>
+                  </div>
+                </div>
+
+                <div class="log-entry">
+                  <div class="log-time">2026-02-17<br/>09:30 IST</div>
+                  <div class="log-msg">
+                    <b>Community demo</b> held with 40 households. 
+                    Adoption rate: <b>100%</b> in first session.
+                    <span class="tag-ok">Verified</span>
+                  </div>
+                </div>
+
+                <div class="log-entry">
+                  <div class="log-time">2026-02-15<br/>14:22 IST</div>
+                  <div class="log-msg">
+                    Fund disbursement <b>₹42,000</b> confirmed.
+                    Ledger entry #00894 — traceable on GroundTruth ledger.
+                    <span class="tag-warn">Funds Moved</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <!-- /field-updates -->
+
+          </div>
+        </div>
+        <!-- /cause-card -->
+
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="cause-sidebar">
+
+          <!-- Proof / Verification panel -->
+          <div class="proof-panel">
+            <div class="proof-panel-head">⬡ Verification Status</div>
+            <div class="proof-panel-body">
+              <div class="proof-row">
+                <span class="key">Ledger Entries</span>
+                <span class="val ok">12 Verified</span>
+              </div>
+              <div class="proof-row">
+                <span class="key">GPS Photos</span>
+                <span class="val ok">35 Uploaded</span>
+              </div>
+              <div class="proof-row">
+                <span class="key">Fund Utilisation</span>
+                <span class="val ok">70.2%</span>
+              </div>
+              <div class="proof-row">
+                <span class="key">Last Sync</span>
+                <span class="val">19 Feb 08:41</span>
+              </div>
+              <div class="proof-row">
+                <span class="key">Pending Offline</span>
+                <span class="val warn">0 Updates</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- NGO / Executor -->
+          <div style="border:var(--border-t);background:var(--white);box-shadow:var(--shadow);">
+            <div style="background:var(--orange);border-bottom:var(--border);padding:10px 16px;font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;">
+              Executing Organisation
+            </div>
+            <div style="padding:16px;">
+              <div style="font-size:18px;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Barefoot Solar Trust</div>
+              <div style="font-family:var(--font-mono);font-size:10px;opacity:0.6;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Est. 2011 · Barmer, Rajasthan</div>
+              <div style="border:var(--border);padding:8px 12px;background:#F5F3ED;font-family:var(--font-mono);font-size:11px;line-height:1.5;">
+                Verified by GroundTruth auditor.<br/>
+                Trust score: <b>9.4 / 10</b><br/>
+                Past projects completed: <b>42 / 43</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- Volunteers panel -->
+          <div class="volunteer-panel">
+            <h3>Active Volunteers</h3>
+            <div class="vol-slot">
+              <div class="vol-avatar">SM</div>
+              <div class="vol-info">
+                <div class="name">Sunita Meena</div>
+                <div class="role">Field Logger · On-Site</div>
+              </div>
+              <div class="vol-status">Active</div>
+            </div>
+            <div class="vol-slot">
+              <div class="vol-avatar">ML</div>
+              <div class="vol-info">
+                <div class="name">Mohan Lal</div>
+                <div class="role">Site Coordinator</div>
+              </div>
+              <div class="vol-status">Active</div>
+            </div>
+            <div class="vol-slot">
+              <div class="vol-avatar">PK</div>
+              <div class="vol-info">
+                <div class="name">Priya Kumar</div>
+                <div class="role">Logistics Support</div>
+              </div>
+              <div class="vol-status" style="background:var(--orange);">Travel</div>
+            </div>
+            <div class="vol-count">
+              <div>
+                <div class="num">3 / 6</div>
+                <div class="txt">Slots filled</div>
+              </div>
+              <div class="btn-volunteer" style="font-size:13px;padding:10px 16px;cursor:pointer;">
+                Join →
+              </div>
+            </div>
+          </div>
+
+          <!-- Transparent ledger mini-panel -->
+          <div style="border:var(--border-t);background:var(--black);box-shadow:var(--shadow-lg);padding:20px;">
+            <div style="font-family:var(--font-mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:var(--cyan);margin-bottom:16px;">
+              Transparent Ledger — Last 3 Txns
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="border:1px solid rgba(255,255,255,0.1);padding:10px;font-family:var(--font-mono);font-size:11px;background:#111;">
+                <div style="color:rgba(255,255,255,0.4);font-size:9px;margin-bottom:4px;">TXN #00897 · Feb 19</div>
+                <div style="color:var(--white);">Ananya M. → Barefoot Trust</div>
+                <div style="color:var(--lime);font-weight:700;">+ ₹ 5,000</div>
+              </div>
+              <div style="border:1px solid rgba(255,255,255,0.1);padding:10px;font-family:var(--font-mono);font-size:11px;background:#111;">
+                <div style="color:rgba(255,255,255,0.4);font-size:9px;margin-bottom:4px;">TXN #00894 · Feb 15</div>
+                <div style="color:var(--white);">Trust → Supplier IND-SL004</div>
+                <div style="color:var(--orange);font-weight:700;">- ₹ 42,000</div>
+              </div>
+              <div style="border:1px solid rgba(255,255,255,0.1);padding:10px;font-family:var(--font-mono);font-size:11px;background:#111;">
+                <div style="color:rgba(255,255,255,0.4);font-size:9px;margin-bottom:4px;">TXN #00891 · Feb 12</div>
+                <div style="color:var(--white);">Rajveer S. → Barefoot Trust</div>
+                <div style="color:var(--lime);font-weight:700;">+ ₹ 2,500</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- /cause-sidebar -->
+
+      </div>
+      <!-- /cause-grid -->
+    </div>
+  </section>
+
+
+  <!-- BRUTALIST DIVIDER -->
+  <div class="zigzag-divider"></div>
+  <div class="brut-divider" style="background:var(--magenta);">
+    <div class="brut-divider-inner">
+      <span style="color:var(--white);">Hackathon Scope</span><span class="brut-divider-star">★</span>
+      <span style="color:var(--yellow);">24 Hour Build</span><span class="brut-divider-star">★</span>
+      <span style="color:var(--white);">Offline First</span><span class="brut-divider-star">★</span>
+      <span style="color:var(--yellow);">Transparent Ledger</span><span class="brut-divider-star">★</span>
+      <span style="color:var(--white);">Social Impact</span><span class="brut-divider-star">★</span>
+      <span style="color:var(--yellow);">Field Verified</span><span class="brut-divider-star">★</span>
+    </div>
+  </div>
+  <div class="zigzag-divider" style="transform:rotate(180deg);margin-top:-1px;"></div>
+
+
+  <!-- ================================================
+       VIEW 3 — HACKATHON SCOPE
+  ================================================ -->
+  <section id="view3">
+
+    <div class="scope-clock">
+      24:00<span class="scope-clock-label">Hours to Build</span>
+    </div>
+
+    <div class="view3-inner">
+      <div class="view-label" style="background:var(--yellow);color:var(--black);">View 03 — Hackathon Scope Overlays</div>
+      <div class="scope-title">
+        WHAT WE<br/>
+        BUILD IN <span>24H</span>
+      </div>
+      <p class="scope-subtitle">GroundTruth · Social Cause Track · Hackathon Submission</p>
+
+      <div class="scope-grid">
+
+        <!-- Scope Card 1: Offline Sync -->
+        <div class="scope-card">
+          <div class="scope-card-num">1</div>
+          <div class="scope-card-head">
+            Offline-First Sync Engine
+          </div>
+          <div class="scope-card-body">
+            Rural field workers operate in areas with zero or intermittent
+            connectivity. We will build a local-first data layer using
+            <b>IndexedDB + service workers</b> that queues update logs
+            and syncs automatically when the device regains connectivity.
+            <br/><br/>
+            Every sync event is timestamped and flagged as "synced late" vs.
+            "real-time" so the data trail is completely honest.
+          </div>
+          <div class="tech-stack">
+            <div class="tech-badge y">IndexedDB</div>
+            <div class="tech-badge c">Service Workers</div>
+            <div class="tech-badge b">Background Sync API</div>
+            <div class="tech-badge">Node.js</div>
+          </div>
+          <div>
+            <span class="scope-tag cyan">Field Priority</span>
+            <span class="scope-tag purple">Core Feature</span>
+          </div>
+        </div>
+
+        <!-- Scope Card 2: Transparent Ledger -->
+        <div class="scope-card">
+          <div class="scope-card-num">2</div>
+          <div class="scope-card-head">
+            Transparent Donor Ledger
+          </div>
+          <div class="scope-card-body">
+            Every rupee donated is assigned a transaction ID and tracked
+            through the <b>fund → NGO → supplier → field</b> pipeline.
+            Each step requires a field log confirmation, preventing
+            fund diversion without a verifiable paper trail.
+            <br/><br/>
+            Implemented as a simple append-only event log with
+            cryptographic hashing of each entry — no blockchain needed.
+          </div>
+          <div class="tech-stack">
+            <div class="tech-badge m">SHA-256 Hashing</div>
+            <div class="tech-badge y">Append-Only Log</div>
+            <div class="tech-badge">PostgreSQL</div>
+            <div class="tech-badge c">REST API</div>
+          </div>
+          <div>
+            <span class="scope-tag orange">Donor Trust</span>
+            <span class="scope-tag purple">Core Feature</span>
+          </div>
+        </div>
+
+        <!-- Scope Card 3: Field Verification UI -->
+        <div class="scope-card">
+          <div class="scope-card-num">3</div>
+          <div class="scope-card-head">
+            Field Worker Verification UI
+          </div>
+          <div class="scope-card-body">
+            A stripped-down, low-bandwidth mobile UI for field workers
+            to log deliveries with photo + GPS. The UI works in
+            <b>offline mode first</b>, designed for 2G speeds with
+            compressed image uploads and text-only fallback forms.
+            <br/><br/>
+            Designed for <b>non-tech rural users</b> — large tap targets,
+            vernacular language labels, voice-to-text log input.
+          </div>
+          <div class="tech-stack">
+            <div class="tech-badge b">PWA</div>
+            <div class="tech-badge y">Geolocation API</div>
+            <div class="tech-badge c">File API</div>
+            <div class="tech-badge">i18n</div>
+          </div>
+          <div>
+            <span class="scope-tag">Accessibility</span>
+            <span class="scope-tag cyan">Low-Bandwidth</span>
+          </div>
+        </div>
+
+        <!-- Scope Card 4: Impact Dashboard -->
+        <div class="scope-card">
+          <div class="scope-card-num">4</div>
+          <div class="scope-card-head">
+            Donor Impact Dashboard
+          </div>
+          <div class="scope-card-body">
+            Donors get a live, personalised dashboard showing exactly
+            where their money went — broken down to unit level.
+            <b>"YOUR ₹2500 DELIVERED UNIT #35 TO RAMKALI DEVI."</b>
+            <br/><br/>
+            The dashboard pulls only from verified ledger entries and
+            confirmed field sync logs, preventing premature or false
+            impact claims.
+          </div>
+          <div class="tech-stack">
+            <div class="tech-badge m">React</div>
+            <div class="tech-badge y">Recharts</div>
+            <div class="tech-badge c">Websockets</div>
+            <div class="tech-badge b">JWT Auth</div>
+          </div>
+          <div>
+            <span class="scope-tag">Donor UX</span>
+            <span class="scope-tag orange">Transparency</span>
+          </div>
+        </div>
+
+      </div>
+      <!-- /scope-grid -->
+
+      <!-- Team + Note strip -->
+      <div style="
+        margin-top:36px;
+        border:var(--border-t);
+        background:var(--white);
+        box-shadow:var(--shadow-lg);
+        display:flex;
+        align-items:stretch;
+        gap:0;
+        overflow:hidden;
+      ">
+        <div style="background:var(--black);color:var(--yellow);padding:20px 28px;font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;">
+          Team Statement
+        </div>
+        <div style="padding:24px 28px;flex:1;">
+          <div style="font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:-0.5px;margin-bottom:8px;">
+            "WE ARE NOT BUILDING A DONATION PORTAL. WE ARE BUILDING ACCOUNTABILITY INFRASTRUCTURE."
+          </div>
+          <div style="font-family:var(--font-mono);font-size:12px;line-height:1.6;color:#444;">
+            The core insight is that rural social work fails not from lack of funding, but from
+            lack of verifiable accountability. GroundTruth makes the feedback loop between 
+            a donor in Mumbai and a solar cooker in Barmer <b>radically transparent and auditable</b> — built
+            offline-first because that is the only honest way to build for rural India.
+          </div>
+        </div>
+        <div style="background:var(--yellow);border-left:var(--border-t);padding:20px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:180px;">
+          <div style="font-family:var(--font-mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;opacity:0.7;">Theme</div>
+          <div style="font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:-1px;">Social Cause</div>
+          <div style="font-family:var(--font-mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-top:8px;opacity:0.7;">Track</div>
+          <div style="font-size:15px;font-weight:700;text-transform:uppercase;">Rural Tech</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer>
+    <div class="f-logo">Ground<span>Truth</span></div>
+    <div class="f-copy">
+      Static Prototype · HTML + CSS Only · No JavaScript · Hackathon Build 2026
+    </div>
+    <div class="f-links">
+      <a href="#view1">Dashboard</a>
+      <a href="#view2">Cause</a>
+      <a href="#view3">Scope</a>
+    </div>
+  </footer>
+
+</body>
+</html>
